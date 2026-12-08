@@ -137,6 +137,10 @@
       .hint-box.show{display:block;}
       .hint-box.err{background:var(--red-soft);border:1px solid #E3B3AE;color:#6E201B;}
       .hint-box.ok{background:var(--teal-soft);border:1px solid #A9D5CD;color:#14524A;}
+      .hint-box.review{background:#FFF8EC;border:1px solid #E8C97A;color:#4A3A1E;}
+      .hint-box.review h4{margin:0 0 6px;font-size:.92rem;}
+      .hint-box.review ul{margin:6px 0 0;padding-left:20px;}
+      .hint-box.reminder{background:var(--orange-soft);border:1px solid #F0C391;color:#6B3A0E;font-weight:600;}
       .round-locked{opacity:.45;pointer-events:none;filter:saturate(.6);}
       .chip.wrong{border-color:var(--red);background:var(--red-soft);}
       section.activity.locked{opacity:.55;}
@@ -325,7 +329,7 @@
         <p class="lo">Gắn với mục tiêu LO1, LO3, LO4</p>
         <div class="de-bai">
           <span class="db-label">Đề bài</span>
-          <p>Mỗi chất độc vô cơ có triệu chứng ngộ độc và cơ chế gây độc riêng. Hãy kéo từng thẻ vào đúng ngăn chất độc — và kéo từng thẻ liều độc/giới hạn vào đúng ngăn chất độc của nó. Làm đúng cả hai vòng mới hoàn thành hoạt động.</p>
+          <p>Hãy kéo thả từng thẻ vào đúng ngăn chất độc — mỗi chất độc vô cơ có triệu chứng ngộ độc và cơ chế gây độc riêng — và kéo từng thẻ liều độc/giới hạn vào đúng ngăn chất độc của nó. Làm đúng cả hai vòng mới hoàn thành hoạt động.</p>
           <p>Trên điện thoại: chạm vào thẻ để chọn, rồi chạm vào ngăn đích. Thẻ đặt sai vẫn ở lại trong ngăn. Bấm “Kiểm tra” để chấm cả vòng một lần; sau lần chấm đầu được “Làm lại” 1 lần, không trừ điểm.</p>
         </div>
 
@@ -341,10 +345,11 @@
           <div class="btn-row">
             <button type="button" class="btn" id="checkA">Kiểm tra</button>
             <button type="button" class="btn ghost" id="resetA" disabled>Làm lại</button>
-            <button type="button" class="btn ghost" id="restartA" style="display:none">Bắt đầu lại từ đầu</button>
           </div>
           <div class="hint-box" id="hintA" role="status" aria-live="polite"></div>
           <div class="hint-box" id="keyA" role="status" aria-live="polite"></div>
+          <div class="hint-box review" id="reviewA" role="status" aria-live="polite"></div>
+          <div class="hint-box reminder" id="reminderA" role="status" aria-live="polite"></div>
         </div>
 
         <!-- Vòng B -->
@@ -360,10 +365,11 @@
             <div class="btn-row">
               <button type="button" class="btn" id="checkB" disabled>Kiểm tra</button>
               <button type="button" class="btn ghost" id="resetB" disabled>Làm lại</button>
-              <button type="button" class="btn ghost" id="restartB" style="display:none">Bắt đầu lại từ đầu</button>
             </div>
             <div class="hint-box" id="hintB" role="status" aria-live="polite"></div>
             <div class="hint-box" id="keyB" role="status" aria-live="polite"></div>
+            <div class="hint-box review" id="reviewB" role="status" aria-live="polite"></div>
+            <div class="hint-box reminder" id="reminderB" role="status" aria-live="polite"></div>
           </div>
           <p class="round-note" id="roundB-note">Hoàn thành đúng cả 8 thẻ ở Vòng A để mở Vòng B.</p>
         </div>
@@ -380,7 +386,7 @@
         <p class="lo">Gắn với mục tiêu LO6</p>
         <div class="de-bai">
           <span class="db-label">Đề bài</span>
-          <p>Một nạn nhân vừa uống phải muối chì. Hãy sắp xếp 6 thẻ dưới đây theo đúng trình tự xử trí — từ bước đầu tiên đến bước cuối cùng. Sắp đúng, hệ thống hiện sơ đồ trình tự để bạn tải về ôn tập.</p>
+          <p>Hãy sắp xếp 6 thẻ dưới đây theo đúng trình tự xử trí một nạn nhân vừa uống phải muối chì — từ bước đầu tiên đến bước cuối cùng. Sắp đúng, hệ thống hiện sơ đồ trình tự để bạn tải về ôn tập.</p>
           <p>Kéo thẻ để đổi vị trí, hoặc dùng nút ↑ ↓ bên phải mỗi thẻ (tiện trên điện thoại), rồi bấm “Kiểm tra thứ tự”. Sau lần chấm đầu được “Làm lại” 1 lần.</p>
         </div>
         <p class="lock-note">Hoạt động này mở sau khi bạn hoàn thành HĐ1 (nối đúng 14/14 thẻ).</p>
@@ -389,9 +395,10 @@
         <div class="btn-row">
           <button type="button" class="btn plum" id="checkOrderBtn">Kiểm tra thứ tự</button>
           <button type="button" class="btn ghost" id="resetOrderBtn" disabled>Làm lại</button>
-          <button type="button" class="btn ghost" id="restartOrderBtn" style="display:none">Bắt đầu lại từ đầu</button>
         </div>
         <div class="hint-box" id="hintOrder" role="status" aria-live="polite"></div>
+        <div class="hint-box review" id="reviewOrder" role="status" aria-live="polite"></div>
+        <div class="hint-box reminder" id="reminderOrder" role="status" aria-live="polite"></div>
 
         <div class="diagram" id="diagram">
           <h3>Sơ đồ trình tự xử trí ngộ độc chì cấp</h3>
@@ -411,7 +418,7 @@
         <p class="lo">Gắn với mục tiêu LO6, LO7, LO8</p>
         <div class="de-bai">
           <span class="db-label">Đề bài</span>
-          <p>23 giờ, bạn là dược sĩ trực ca. Phòng cấp cứu gửi xuống 3 nạn nhân cùng lúc: một người uống phải arsen trioxid, một người hít phải hơi thủy ngân, một người uống phải kiềm ăn mòn. Bạn có 3 quyết định phải đưa ra trước khi bắt đầu xử trí. Hãy chọn phương án đúng cho từng nạn nhân và viết ngắn gọn căn cứ của bạn.</p>
+          <p>Hãy chọn phương án đúng cho từng nạn nhân và viết ngắn gọn căn cứ của bạn. 23 giờ, bạn là dược sĩ trực ca. Phòng cấp cứu gửi xuống 3 nạn nhân cùng lúc: một người uống phải arsen trioxid, một người hít phải hơi thủy ngân, một người uống phải kiềm ăn mòn. Bạn có 3 quyết định phải đưa ra trước khi bắt đầu xử trí.</p>
           <p>Cách chấm mỗi quyết định: chọn đúng phương án = 50% số điểm, căn cứ đúng từ bài giảng = 30%, diễn đạt rõ ràng = 20%. Chọn sai được làm lại.</p>
         </div>
         <p class="lock-note">Hoạt động này mở sau khi bạn hoàn thành HĐ2 (sắp xếp đúng 6/6).</p>
@@ -422,6 +429,8 @@
           <button type="button" class="btn plum" id="submitDecisionsBtn">Nộp 3 quyết định</button>
         </div>
         <div class="hint-box hd3-summary" id="hd3Summary" role="status" aria-live="polite"></div>
+        <div class="hint-box review" id="reviewHd3" role="status" aria-live="polite"></div>
+        <div class="hint-box reminder" id="reminderHd3" role="status" aria-live="polite"></div>
         <div class="act-done" id="hd3-done">Hoàn thành HĐ3: cả 3 quyết định đều đúng. Đối chiếu lại phần căn cứ của bạn với phản hồi dưới mỗi quyết định để tự chấm phần căn cứ (30%) và diễn đạt (20%).</div>
       </section>
 
@@ -471,7 +480,7 @@
           { text: "Hoại tử mô kiểu hóa lỏng", bin: "alkali", hint: "Kiềm ăn mòn gây hoại tử kiểu hóa lỏng: hòa tan protein và collagen, xà phòng hóa acid béo." }
         ],
         onComplete: unlockRoundB,
-        checkId: "checkA", resetId: "resetA", restartId: "restartA", keyId: "keyA"
+        checkId: "checkA", resetId: "resetA", keyId: "keyA", reviewId: "reviewA", reminderId: "reminderA"
       };
       var ROUND_B = {
         poolId: "poolB", binsId: "binsB", hintId: "hintB", scoreId: "scoreB", total: 6,
@@ -492,9 +501,36 @@
           document.getElementById("hd1-done").classList.add("show");
           unlockHd2();
         },
-        checkId: "checkB", resetId: "resetB", restartId: "restartB", keyId: "keyB"
+        checkId: "checkB", resetId: "resetB", keyId: "keyB", reviewId: "reviewB", reminderId: "reminderB"
       };
 
+      var REMINDER_TT = "Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành hoạt động này, vì vậy hãy tập trung làm bài.";
+      var TOPIC_HINTS_A = { "pb": "Ôn lại triệu chứng và cơ chế gây độc của chì.", "as": "Ôn lại triệu chứng và cơ chế gây độc của arsen.", "hg-salt": "Ôn lại triệu chứng ngộ độc muối thủy ngân vô cơ.", "hg": "Ôn lại triệu chứng ngộ độc thủy ngân (hơi thủy ngân).", "acid": "Ôn lại triệu chứng và cơ chế gây độc của acid vô cơ.", "alkali": "Ôn lại triệu chứng và cơ chế gây độc của kiềm ăn mòn." };
+      var TOPIC_HINTS_B = { "pb": "Ôn lại liều độc và giới hạn cho phép của chì.", "as": "Ôn lại liều độc và giới hạn cho phép của arsen.", "hgB": "Ôn lại liều độc và giới hạn cho phép của thủy ngân." };
+      function topicHintsFor(cfg, wrongBins){
+        var map = (cfg === ROUND_B) ? TOPIC_HINTS_B : TOPIC_HINTS_A;
+        var seen = {}, out = [];
+        wrongBins.forEach(function(b){ if (map[b] && !seen[b]){ seen[b] = true; out.push(map[b]); } });
+        return out;
+      }
+      function showReview(id, topics){
+        var box = document.getElementById(id);
+        box.className = "hint-box review show";
+        box.innerHTML = "<h4>Gợi ý ôn tập</h4><ul>" + topics.map(function(t){ return "<li>" + t + "</li>"; }).join("") + "</ul>";
+      }
+      function showReminder(id){
+        var box = document.getElementById(id);
+        box.className = "hint-box reminder show";
+        box.textContent = REMINDER_TT;
+      }
+      function hideReview(id, rid){
+        var box = document.getElementById(id);
+        box.className = "hint-box review";
+        box.innerHTML = "";
+        var r = document.getElementById(rid);
+        r.className = "hint-box reminder";
+        r.textContent = "";
+      }
       function showHintBox(id, kind, msg){
         var hint = document.getElementById(id);
         hint.className = "hint-box show " + kind;
@@ -520,8 +556,8 @@
         cfg._chips = [];
         hideHintBox(cfg.hintId);
         hideHintBox(cfg.keyId);
+        hideReview(cfg.reviewId, cfg.reminderId);
         document.getElementById(cfg.resetId).disabled = true;
-        document.getElementById(cfg.restartId).style.display = "none";
 
         cfg.bins.forEach(function(b){
           var bin = el("div", "bin");
@@ -671,14 +707,22 @@
           document.getElementById(cfg.poolId).classList.add("empty-pool");
           showHintBox(cfg.hintId, "ok", "Đúng cả " + cfg.total + "/" + cfg.total + " thẻ ở vòng này. Tốt lắm!");
           hideHintBox(cfg.keyId);
+          hideReview(cfg.reviewId, cfg.reminderId);
           if (cfg.onComplete) cfg.onComplete();
         } else if (st.attempts === 1){
           showHintBox(cfg.hintId, "err", "Đúng " + correct + "/" + cfg.total + " thẻ. Các thẻ đúng đã được khóa lại (✓); các thẻ sai vẫn ở trong ngăn — bạn có thể kéo chúng sang ngăn khác, hoặc bấm “Làm lại” để xếp lại từ đầu (chỉ được làm lại 1 lần).");
+          var wrongBins = [];
+          cfg._chips.forEach(function(o){
+            if (o.el.classList.contains("placed")) return;
+            wrongBins.push(o.data.bin);
+          });
+          showReview(cfg.reviewId, topicHintsFor(cfg, wrongBins));
+          showReminder(cfg.reminderId);
           document.getElementById(cfg.resetId).disabled = false;
         } else {
-          showHintBox(cfg.hintId, "err", "Lần chấm thứ hai vẫn chưa đúng hết (đúng " + correct + "/" + cfg.total + "). Đáp án đúng ở ngay dưới đây — hãy đọc kỹ rồi bấm “Bắt đầu lại từ đầu” để làm lại vòng này.");
+          showHintBox(cfg.hintId, "err", "Lần chấm thứ hai vẫn chưa đúng hết (đúng " + correct + "/" + cfg.total + "). Đáp án đúng ở ngay dưới đây — hãy đọc kỹ.");
+          hideReview(cfg.reviewId, cfg.reminderId);
           showKey(cfg);
-          document.getElementById(cfg.restartId).style.display = "";
           document.getElementById(cfg.resetId).disabled = true;
         }
       }
@@ -699,10 +743,6 @@
         buildRound(cfg, true);
         document.getElementById(cfg.resetId).disabled = true;
       }
-      function restartRound(cfg){
-        buildRound(cfg, false);
-      }
-
       function unlockRoundB(){
         roundBUnlocked = true;
         var wrap = document.getElementById("roundB");
@@ -716,8 +756,6 @@
       document.getElementById("checkB").addEventListener("click", function(){ checkRound(ROUND_B); });
       document.getElementById("resetA").addEventListener("click", function(){ retryRound(ROUND_A); });
       document.getElementById("resetB").addEventListener("click", function(){ retryRound(ROUND_B); });
-      document.getElementById("restartA").addEventListener("click", function(){ restartRound(ROUND_A); });
-      document.getElementById("restartB").addEventListener("click", function(){ restartRound(ROUND_B); });
 
       var hd2Unlocked = false, hd3Unlocked = false, roundBUnlocked = false;
       var lockedSteps = {}, wrongSteps = {};
@@ -806,6 +844,7 @@
       function clearOrderMarks(){
         hintOrder.className = "hint-box";
         hintOrder.textContent = "";
+        hideReview("reviewOrder", "reminderOrder");
         document.getElementById("diagram").classList.remove("show");
         wrongSteps = {};
         Array.prototype.forEach.call(orderList.children, function(li){
@@ -830,15 +869,6 @@
         clearOrderMarks();
         document.getElementById("resetOrderBtn").disabled = true;
       });
-      document.getElementById("restartOrderBtn").addEventListener("click", function(){
-        hd2State = { attempts: 0, retryUsed: false, done: false };
-        lockedSteps = {}; wrongSteps = {};
-        renderOrder(shuffledSteps());
-        hd2InitialOrder = currentOrder();
-        clearOrderMarks();
-        document.getElementById("resetOrderBtn").disabled = true;
-        document.getElementById("restartOrderBtn").style.display = "none";
-      });
       document.getElementById("checkOrderBtn").addEventListener("click", function(){
         if (!hd2Unlocked || hd2State.done) return;
         hd2State.attempts++;
@@ -855,17 +885,20 @@
           hd2State.done = true;
           hintOrder.className = "hint-box show ok";
           hintOrder.textContent = "Đúng cả 6/6 vị trí! Trình tự: loại chất độc ra khỏi cơ thể (gây nôn → rửa dạ dày → than hoạt → tẩy xổ) → thuốc đặc trị tạo phức chelat → điều trị triệu chứng. Sơ đồ hoàn chỉnh ở ngay dưới đây.";
+          hideReview("reviewOrder", "reminderOrder");
           showDiagram();
           unlockHd3();
         } else if (hd2State.attempts === 1){
           hintOrder.className = "hint-box show err";
           hintOrder.textContent = "Đúng " + correctCount + "/6 vị trí. Các vị trí đúng đã được khóa lại; các vị trí tô đỏ vẫn có thể kéo đổi chỗ — hoặc bấm “Làm lại” để xếp lại từ đầu (chỉ được làm lại 1 lần). Gợi ý: trước hết loại chất độc ra khỏi cơ thể, sau đó mới dùng chất tạo phức chelat, và điều trị triệu chứng là bước cuối cùng.";
+          showReview("reviewOrder", ["Ôn lại trình tự xử trí ngộ độc chì cấp: loại chất độc ra khỏi cơ thể trước, rồi dùng thuốc tạo phức chelat, cuối cùng điều trị triệu chứng."]);
+          showReminder("reminderOrder");
           document.getElementById("resetOrderBtn").disabled = false;
         } else {
           hintOrder.className = "hint-box show err";
-          hintOrder.textContent = "Lần chấm thứ hai vẫn chưa đúng hết (đúng " + correctCount + "/6). Đáp án đúng là sơ đồ ở ngay dưới đây — hãy đọc kỹ rồi bấm “Bắt đầu lại từ đầu” để làm lại hoạt động này.";
+          hintOrder.textContent = "Lần chấm thứ hai vẫn chưa đúng hết (đúng " + correctCount + "/6). Đáp án đúng là sơ đồ ở ngay dưới đây — hãy đọc kỹ.";
+          hideReview("reviewOrder", "reminderOrder");
           showDiagram();
-          document.getElementById("restartOrderBtn").style.display = "";
           document.getElementById("resetOrderBtn").disabled = true;
         }
       });
@@ -982,9 +1015,15 @@
           feedback: "Thông đường hô hấp cần xử trí sớm vì các vết bỏng ở họng và thanh quản có thể làm hẹp đường hô hấp; dùng corticoid để làm giảm phù thanh quản, kháng sinh để ngừa nhiễm trùng."
         }
       ];
+      var HD3_REVIEW_HINTS = [
+        "Ôn lại cách loại arsen trioxid ra khỏi cơ thể và thuốc giải độc đặc hiệu của arsen.",
+        "Ôn lại thuốc giải độc dùng cho nạn nhân hít hơi thủy ngân và trường hợp không dùng BAL.",
+        "Ôn lại cách xử trí nạn nhân uống kiềm ăn mòn, nhất là chống chỉ định rửa dạ dày và cách thông đường hô hấp."
+      ];
       var LETTERS = ["A", "B", "C", "D"];
       var decisionsWrap = document.getElementById("decisions");
       var decisionState = DECISIONS.map(function(){ return { solved: false }; });
+      var hd3State = { attempts: 0, done: false };
 
       DECISIONS.forEach(function(d, di){
         var card = el("div", "decision");
@@ -1029,9 +1068,27 @@
       });
 
       document.getElementById("submitDecisionsBtn").addEventListener("click", function(){
-        if (!hd3Unlocked) return;
+        if (!hd3Unlocked || hd3State.done) return;
         var summary = document.getElementById("hd3Summary");
         var missing = [];
+        DECISIONS.forEach(function(d, di){
+          if (!document.querySelector('input[name="dec-' + di + '"]:checked')) missing.push(d.tag);
+        });
+        if (missing.length){
+          summary.className = "hint-box show err hd3-summary";
+          summary.textContent = "Bạn chưa chọn phương án cho: " + missing.join(", ") + ". Hãy hoàn thành cả 3 quyết định.";
+          DECISIONS.forEach(function(d, di){
+            if (!document.querySelector('input[name="dec-' + di + '"]:checked')){
+              var fb0 = document.getElementById("feedback-" + di);
+              fb0.className = "d-feedback show err";
+              fb0.innerHTML = "";
+              fb0.appendChild(el("span", "verdict", "Chưa chọn phương án."));
+              fb0.appendChild(document.createTextNode("Hãy chọn một phương án cho quyết định này rồi nộp lại."));
+            }
+          });
+          return;
+        }
+        hd3State.attempts++;
         var correctCount = 0;
         DECISIONS.forEach(function(d, di){
           var picked = document.querySelector('input[name="dec-' + di + '"]:checked');
@@ -1056,31 +1113,50 @@
             opts[choice].classList.add("reveal-correct");
             fb.className = "d-feedback show ok";
             fb.appendChild(el("span", "verdict", "✓ Đúng phương án — đạt phần chọn đáp án (50% điểm của quyết định)."));
-            fb.appendChild(document.createTextNode("Phản hồi: " + d.feedback));
-            fb.appendChild(document.createElement("br"));
-            fb.appendChild(document.createTextNode(rationale
-              ? "Bạn đã viết căn cứ — hãy đối chiếu căn cứ của mình với phản hồi trên để tự chấm phần căn cứ (30%) và diễn đạt (20%)."
-              : "Bạn chưa viết căn cứ — hãy bổ sung căn cứ ngắn gọn để hoàn thiện phần căn cứ (30%) và diễn đạt (20%) của quyết định này."));
+            if (hd3State.attempts >= 2){
+              fb.appendChild(document.createTextNode("Phản hồi: " + d.feedback));
+              fb.appendChild(document.createElement("br"));
+              fb.appendChild(document.createTextNode(rationale
+                ? "Bạn đã viết căn cứ — hãy đối chiếu căn cứ của mình với phản hồi trên để tự chấm phần căn cứ (30%) và diễn đạt (20%)."
+                : "Bạn chưa viết căn cứ — hãy bổ sung căn cứ ngắn gọn để hoàn thiện phần căn cứ (30%) và diễn đạt (20%) của quyết định này."));
+            } else {
+              fb.appendChild(document.createTextNode(rationale
+                ? "Đã ghi nhận căn cứ của bạn — hãy đối chiếu lại căn cứ của mình với phản hồi sẽ hiện sau lần chấm thứ hai."
+                : "Bạn chưa viết căn cứ — hãy bổ sung căn cứ ngắn gọn để hoàn thiện phần căn cứ (30%) và diễn đạt (20%) của quyết định này."));
+            }
           } else {
             decisionState[di].solved = false;
             opts[choice].classList.add("reveal-wrong");
             fb.className = "d-feedback show err";
             fb.appendChild(el("span", "verdict", "✗ Chưa đúng — hãy chọn lại quyết định này rồi nộp lại."));
-            fb.appendChild(document.createTextNode(d.wrongWhy[choice] + " Gợi ý thêm: " + d.feedback));
+            if (hd3State.attempts >= 2){
+              fb.appendChild(document.createTextNode(d.wrongWhy[choice] + " Gợi ý thêm: " + d.feedback));
+            } else {
+              fb.appendChild(document.createTextNode(d.wrongWhy[choice]));
+            }
           }
         });
         summary.classList.add("show");
-        if (missing.length){
-          summary.className = "hint-box show err hd3-summary";
-          summary.textContent = "Bạn chưa chọn phương án cho: " + missing.join(", ") + ". Hãy hoàn thành cả 3 quyết định.";
-        } else if (correctCount === 3){
+        if (correctCount === 3){
+          hd3State.done = true;
+          hideReview("reviewHd3", "reminderHd3");
           summary.className = "hint-box show ok hd3-summary";
           summary.textContent = "Cả 3 quyết định đều chọn đúng (3/3) — phần chọn đáp án đạt 50% điểm của mỗi quyết định. Phần còn lại (căn cứ 30%, diễn đạt 20%) dựa trên phần căn cứ bạn đã viết ở từng quyết định.";
           document.getElementById("hd3-done").classList.add("show");
-        } else {
+        } else if (hd3State.attempts === 1){
+          var wrongHints = [];
+          DECISIONS.forEach(function(d, di){ if (!decisionState[di].solved) wrongHints.push(HD3_REVIEW_HINTS[di]); });
+          showReview("reviewHd3", wrongHints);
+          showReminder("reminderHd3");
           summary.className = "hint-box show err hd3-summary";
-          summary.textContent = "Đúng " + correctCount + "/3 quyết định. Hãy xem phản hồi ở quyết định sai, chọn lại và bấm nộp lại — làm sai được thử lại, không trừ điểm.";
+          summary.textContent = "Đúng " + correctCount + "/3 quyết định. Hãy xem gợi ý ôn tập ở dưới, chọn lại và bấm nộp lại — bạn còn 1 lần làm lại.";
           document.getElementById("hd3-done").classList.remove("show");
+        } else {
+          hideReview("reviewHd3", "reminderHd3");
+          summary.className = "hint-box show err hd3-summary";
+          summary.textContent = "Đúng " + correctCount + "/3 quyết định. Đáp án đúng và phản hồi đã hiện ở dưới từng quyết định — hãy đọc kỹ.";
+          document.getElementById("hd3-done").classList.remove("show");
+          document.getElementById("submitDecisionsBtn").disabled = true;
         }
       });
     </script>
