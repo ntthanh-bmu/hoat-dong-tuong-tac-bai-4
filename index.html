@@ -471,8 +471,7 @@
           { text: "Hoại tử mô kiểu hóa lỏng", bin: "alkali", hint: "Kiềm ăn mòn gây hoại tử kiểu hóa lỏng: hòa tan protein và collagen, xà phòng hóa acid béo." }
         ],
         onComplete: unlockRoundB,
-        checkId: "checkA", resetId: "resetA", restartId: "restartA", keyId: "keyA",
-        sourceNote: "Nguồn: mục 3.1.4.2 (triệu chứng ngộ độc chì), 3.2.4 (triệu chứng ngộ độc arsen), 3.3.4 (triệu chứng ngộ độc thủy ngân), 3.4.3.1 (cơ chế gây độc của acid vô cơ), 3.5.2.1 (cơ chế gây ngộ độc của kiềm ăn mòn) — số mục giữ nguyên như file bài giảng gốc."
+        checkId: "checkA", resetId: "resetA", restartId: "restartA", keyId: "keyA"
       };
       var ROUND_B = {
         poolId: "poolB", binsId: "binsB", hintId: "hintB", scoreId: "scoreB", total: 6,
@@ -493,8 +492,7 @@
           document.getElementById("hd1-done").classList.add("show");
           unlockHd2();
         },
-        checkId: "checkB", resetId: "resetB", restartId: "restartB", keyId: "keyB",
-        sourceNote: "Nguồn: mục 3.1.2.2 và 3.1.7 (chì), 3.2.2.3 và 3.2.6 (arsen), 3.3.2.3 (thủy ngân) — số mục giữ nguyên như file bài giảng gốc."
+        checkId: "checkB", resetId: "resetB", restartId: "restartB", keyId: "keyB"
       };
 
       function showHintBox(id, kind, msg){
@@ -692,7 +690,7 @@
           return "<li>“" + c.text + "” → " + binLabel + " — " + c.hint + "</li>";
         }).join("");
         keyEl.className = "hint-box show ok";
-        keyEl.innerHTML = "<strong>Đáp án đúng:</strong><ul>" + items + "</ul><p>" + cfg.sourceNote + "</p>";
+        keyEl.innerHTML = "<strong>Đáp án đúng:</strong><ul>" + items + "</ul>";
       }
       function retryRound(cfg){
         var st = cfg.state;
@@ -865,7 +863,7 @@
           document.getElementById("resetOrderBtn").disabled = false;
         } else {
           hintOrder.className = "hint-box show err";
-          hintOrder.textContent = "Lần chấm thứ hai vẫn chưa đúng hết (đúng " + correctCount + "/6). Đáp án đúng là sơ đồ ở ngay dưới đây — hãy đọc kỹ rồi bấm “Bắt đầu lại từ đầu” để làm lại hoạt động này. Nguồn: mục 3.1.5.1 (loại chất độc ra khỏi cơ thể), 3.1.5.2 (thuốc đặc trị và antidote), 3.1.5.3 (điều trị triệu chứng) — số mục giữ nguyên như file bài giảng gốc.";
+          hintOrder.textContent = "Lần chấm thứ hai vẫn chưa đúng hết (đúng " + correctCount + "/6). Đáp án đúng là sơ đồ ở ngay dưới đây — hãy đọc kỹ rồi bấm “Bắt đầu lại từ đầu” để làm lại hoạt động này.";
           showDiagram();
           document.getElementById("restartOrderBtn").style.display = "";
           document.getElementById("resetOrderBtn").disabled = true;
